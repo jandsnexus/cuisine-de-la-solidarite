@@ -18,7 +18,7 @@ export function glass(color, rim = .34, base = .006, pow = 2.6) {
       #endif
       vec4 q=mm*w;n=normalize(nm*normal);v=normalize(-q.xyz);vec4 sv=viewMatrix*vec4(spot.xyz,1.);sd=spot.w>0.?distance(q.xyz,sv.xyz)/spot.w:9.;gl_Position=projectionMatrix*q;}`,
     fragmentShader: `uniform vec3 c;uniform float r,b,p,g,spotA;varying vec3 n,v;varying float sd;void main(){vec3 N=normalize(n),E=normalize(v);float f=pow(1.-abs(dot(N,E)),p);float s=pow(max(dot(reflect(-normalize(vec3(.4,.8,.6)),N),E),0.),40.);
-      float k=spotA*(1.-smoothstep(.55,1.,sd));vec3 col=mix(c,vec3(.2,.23,.3),k);gl_FragColor=vec4((col*(f*r+b+k*.1)+vec3(s*.25*r))*g,0.);}`
+      float k=spotA*(1.-smoothstep(.55,1.,sd));vec3 col=mix(c,vec3(.2,.23,.3),k);gl_FragColor=vec4((col*(f*r+b+k*.1)+vec3(s*.25*r))*g,1.);}`
   });
 }
 export const solid = (color, e = .4) => new T.MeshPhysicalMaterial({ color, roughness: .34, clearcoat: .7, clearcoatRoughness: .25, emissive: color, emissiveIntensity: e });
@@ -42,10 +42,15 @@ export function holder(mesh, id, mat) {
   return h;
 }
 
+// Deckender Hintergrund: additives Glas auf transparenter Fläche wird nicht überall gleich angezeigt
+function backdrop() {
+  const c = document.createElement('canvas'), w = c.width = 960, h = c.height = 600, x = c.getContext('2d'); x.fillStyle = '#05080d'; x.fillRect(0, 0, w, h); x.save(); x.translate(w * .46, h * .48); x.scale(1, h * .7 / (w * .6)); const g = x.createRadialGradient(0, 0, 0, 0, 0, w * .6); g.addColorStop(0, '#10202f'); g.addColorStop(.7, '#070c13'); g.addColorStop(1, '#05080d'); x.fillStyle = g; x.fillRect(-w, -h * 3, w * 3, h * 6); x.restore();
+  const d = x.getImageData(0, 0, w, h); for (let i = 0; i < d.data.length; i += 4) { const r = Math.random() * 2.4 - 1.2; for (let k = 0; k < 3; k++) d.data[i + k] += r } x.putImageData(d, 0, 0); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
+}
 export class Stage {
   constructor(el, overlay) {
-    this.R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); el.append(this.R.domElement); this.el = this.R.domElement;
-    this.S = new T.Scene(); this.C = new T.PerspectiveCamera(28, 1, .01, 60); this.C.position.z = 2.9;
+    this.R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); el.append(this.R.domElement); this.el = this.R.domElement;
+    this.S = new T.Scene(); this.S.background = backdrop(); this.C = new T.PerspectiveCamera(28, 1, .01, 60); this.C.position.z = 2.9;
     const k = new T.DirectionalLight(0xffffff, 2.4); k.position.set(2, 3, 4); const k2 = new T.DirectionalLight(0x9fc4ff, 1.4); k2.position.set(-4, 1, -2); this.S.add(k, k2, new T.AmbientLight(0xffffff, .4));
     this.root = new T.Group(); this.S.add(this.root);
     this.o = overlay; this.x = overlay.getContext('2d');
