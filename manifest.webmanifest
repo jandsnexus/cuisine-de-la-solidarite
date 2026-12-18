@@ -1,17 +1,10 @@
 {
-  "name": "NYX",
-  "short_name": "NYX",
-  "description": "Sams Alltag: Gym, Supplements, To-dos und Projekte.",
-  "lang": "de",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#060609",
-  "theme_color": "#060609",
+  "name": "Neuroverse", "short_name": "Neuroverse", "lang": "de",
+  "description": "Anatomie zum Anfassen in 3D mit Handsteuerung",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#05080d", "theme_color": "#05080d",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

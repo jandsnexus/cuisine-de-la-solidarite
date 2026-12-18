@@ -1,10 +1,12 @@
 import { T, glass, holder, loadModel, anchorOf, wire } from '../stage.js';
+import { deinterleaveGeometry, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { N, GROUPS, LINKS, TOURS, SIMS } from '../data/nerves.js';
 const V = (x, y, z) => new T.Vector3(x, y, z);
 export default async function () {
   const [sk, br, ve] = await Promise.all([loadModel('skelett.glb'), loadModel('hirn_klein.glb'), loadModel('kreislauf.glb')]);
   const w = { group: new T.Group(), pick: [], nodes: [], tours: TOURS, view: [.04, .35], fit: [.5, 1.04], maxZoom: 10, dim: .6, solidNear: false }, B = {};
-  for (const m of sk) { const h = holder(m, 'sk', glass('#7fa6cf', .3, .006, 2.2)); B[m.name] = h.userData.box; w.group.add(h) }
+  for (const m of sk) B[m.name] = new T.Box3().setFromBufferAttribute(m.geometry.attributes.position).applyMatrix4(m.matrix);
+  const bones = sk[0].clone(); { const gs = sk.map(m => { const g = m.geometry.clone(); deinterleaveGeometry(g); return g }); bones.geometry = mergeGeometries(gs) } w.group.add(holder(bones, 'sk', glass('#7fa6cf', .3, .006, 2.2)));
   w.group.add(holder(ve.find(m => m.name === 'skin'), 'skin', glass('#7fa6cf', .16, .001, 3)));
   const c = n => B[n].getCenter(V()), S = { L: 'Left_', R: 'Right_' };
   const add = (geo, id, side, anchor) => { const m = new T.Mesh(geo), h = holder(m, id, glass(GROUPS[N[id][2]][1], .9, .28, 1.2)); w.group.add(h); w.pick.push(h.userData.mesh); if (anchor) w.nodes.push({ id, side, p: anchor, h, color: GROUPS[N[id][2]][1] }); return h };

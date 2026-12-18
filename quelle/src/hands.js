@@ -51,12 +51,13 @@ export class Tracker {
       this.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false }); this.v.srcObject = this.stream; await this.v.play(); this.st('Handerkennung lädt');
       if (!this.lm) { const M = await import(new URL('./hand/vision_bundle.mjs', document.baseURI).href), fs = await M.FilesetResolver.forVisionTasks(new URL('./hand/wasm', document.baseURI).href); const o = g => ({ baseOptions: { modelAssetPath: new URL('./hand/hand_landmarker.task', document.baseURI).href, delegate: g }, runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: .55, minTrackingConfidence: .5 });
         this.lm = await M.HandLandmarker.createFromOptions(fs, o('GPU')).catch(() => M.HandLandmarker.createFromOptions(fs, o('CPU'))) }
-      this.stream.getVideoTracks()[0].addEventListener('ended', () => this.stop('Kamera getrennt')); this.run = true; this.busy = false; this.st('bereit', true); this.loop(); return true;
+      this.stream.getVideoTracks()[0].addEventListener('ended', () => this.stop('Kamera getrennt')); this.run = true; this.busy = false; this.bad = 0; this.vis ||= (document.addEventListener('visibilitychange', () => { if (!document.hidden && this.run && this.v.paused) this.v.play().catch(() => this.stop('Kamera getrennt')) }), true); this.st('bereit', true); this.loop(); return true;
     } catch (e) { this.busy = false; this.stop(e.name === 'NotAllowedError' ? 'Kamera nicht erlaubt' : e.name === 'NotFoundError' || e.message === 'nocam' ? 'Keine Kamera gefunden' : e.name === 'NotReadableError' ? 'Kamera wird schon benutzt' : 'Handerkennung lädt nicht'); console.warn(e) }
   }
   stop(msg = 'Kamera aus') { this.run = false; this.stream?.getTracks().forEach(t => t.stop()); this.v.srcObject = null; this.on([]); this.st(msg, false) }
   loop() {
-    if (!this.run) return; const v = this.v; if (!document.hidden && v.readyState >= 2 && v.currentTime !== this.last) { this.last = v.currentTime; try { const r = this.lm.detectForVideo(v, performance.now()); this.on(r.landmarks.map((lm, i) => ({ id: r.handedness[i][0].categoryName, lm, aspect: v.videoWidth / v.videoHeight }))) } catch (e) { console.warn(e) } }
-    setTimeout(() => requestAnimationFrame(() => this.loop()), 12);
+    if (!this.run) return; const v = this.v; if (!document.hidden && v.readyState >= 2 && v.currentTime !== this.last) { this.last = v.currentTime; const t0 = performance.now(); try { const r = this.lm.detectForVideo(v, t0); this.on(r.landmarks.map((lm, i) => ({ id: r.handedness[i][0].categoryName, lm, aspect: v.videoWidth / v.videoHeight }))); this.bad = 0 } catch (e) { console.warn(e); if (++this.bad > 8) return this.stop('Handerkennung unterbrochen') } this.cost = (this.cost ?? 15) * .8 + (performance.now() - t0) * .2 }
+    // höchstens gut ein Drittel der Zeit für die Erkennung, damit das Bild flüssig bleibt
+    setTimeout(() => requestAnimationFrame(() => this.loop()), Math.min(90, Math.max(10, (this.cost ?? 15) * 1.6)));
   }
 }

@@ -5,6 +5,7 @@ import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 T.Mesh.prototype.raycast = acceleratedRaycast;
 
 export const AMBER = '#ffb45e';
+export const coarse = matchMedia('(pointer: coarse)').matches;
 const V = () => new T.Vector3();
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 
@@ -55,11 +56,12 @@ export class Stage {
     this.root = new T.Group(); this.S.add(this.root);
     this.o = overlay; this.x = overlay.getContext('2d');
     this.t = { p: V(), q: new T.Quaternion(), s: 1 }; this.spin = !matchMedia('(prefers-reduced-motion: reduce)').matches; this.lastInput = -9; this.time = 0; this.sel = null; this.hover = null; this.net = false; this.energy = 0; this.sparks = []; this.ray = new T.Raycaster(); this.ray.firstHitOnly = true;
-    this.pr = Math.min(devicePixelRatio || 1, 1.75); this.slow = 0; this.inset = { l: 0, r: 0, t: 0, b: 0 };
-    addEventListener('resize', () => this.resize()); this.resize();
+    this.pr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75); this.sprites = {}; this.slow = 0; this.inset = { l: 0, r: 0, t: 0, b: 0 };
+    addEventListener('resize', () => this.resize()); this.resize(); this.apply();
   }
-  resize() {
-    const w = innerWidth, h = innerHeight; this.W = w; this.H = h; this.R.setPixelRatio(this.pr); this.R.setSize(w, h); this.op = Math.min(devicePixelRatio || 1, 2); this.o.width = w * this.op; this.o.height = h * this.op; this.o.style.width = w + 'px'; this.o.style.height = h + 'px';
+  resize() { this.dirty = true } // erst direkt vor dem nächsten Bild, sonst flackert es
+  apply() {
+    this.dirty = false; const w = innerWidth, h = innerHeight; this.W = w; this.H = h; this.R.setPixelRatio(this.pr); this.R.setSize(w, h); this.op = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2); this.o.width = w * this.op; this.o.height = h * this.op; this.o.style.width = w + 'px'; this.o.style.height = h + 'px';
     const i = this.inset, fw = Math.max(200, w - i.l - i.r), fh = Math.max(200, h - i.t - i.b); this.C.aspect = w / h;
     this.C.setViewOffset(w, h, (i.r - i.l) / 2, (i.b - i.t) / 2, w, h);
     // Objekt (Größe ~1) passt in den freien Bereich
@@ -106,16 +108,17 @@ export class Stage {
   }
   setHover(id) { if (id !== this.hover) { this.hover = id; this.highlight(); return true } }
   frame(dt) {
-    this.time += dt; const w = this.world; if (!w) return;
+    this.time += dt; const w = this.world; if (!w) return; if (this.dirty) this.apply();
     if (this.bvhQ?.length) { const t0 = performance.now(); while (this.bvhQ.length && performance.now() - t0 < 6) { const g = this.bvhQ.pop(); if (!g.boundsTree) g.boundsTree = new MeshBVH(g) } }
     if (this.spin && this.time - this.lastInput > 9 && !this.sel && !w.still) this.t.q.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), dt * .12));
     const r = this.root; r.position.lerp(this.t.p, 1 - Math.exp(-11 * dt)); r.quaternion.slerp(this.t.q, 1 - Math.exp(-11 * dt)); r.scale.setScalar(damp(r.scale.x, this.t.s, 9, dt));
     for (const m of w.pick) { const u = m.userData; if (u.rim === undefined) continue; u.g = damp(u.g ?? 1, u.to ?? 1, 8, dt); u.glass.uniforms.g.value = u.g * (1 + this.energy * .5) }
     w.update?.(dt, this.time, this); r.updateMatrixWorld(true); this.R.render(this.S, this.C); this.overlay(dt);
     // Auflösung senken, wenn das Gerät nicht hinterherkommt
-    if (dt > .045) this.slow++; else this.slow = Math.max(0, this.slow - .5); if (this.slow > 40 && this.pr > .8) { this.pr = Math.max(.8, this.pr * .75); this.slow = 0; this.resize() }
+    if (dt > .032) this.slow++; else this.slow = Math.max(0, this.slow - .5); if (this.slow > 30) { this.slow = 0; document.documentElement.classList.add('lite'); if (this.pr > .8) { this.pr = Math.max(.8, this.pr * .78); this.resize() } }
   }
-  glow(p, r, col, a = 1) { const x = this.x, g = x.createRadialGradient(p[0], p[1], 0, p[0], p[1], r); g.addColorStop(0, col); g.addColorStop(1, 'transparent'); x.globalAlpha = a; x.fillStyle = g; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.globalAlpha = 1 }
+  sprite(col) { if (this.sprites[col]) return this.sprites[col]; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), k = new T.Color(col), f = a => `rgba(${k.clone().convertLinearToSRGB().toArray().map(v => Math.round(v * 255)).join()},${a})`, g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, f(1)); g.addColorStop(.5, f(.38)); g.addColorStop(1, f(0)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return this.sprites[col] = c }
+  glow(p, r, col, a = 1) { if (!(r > 0) || a <= 0) return; const x = this.x; x.globalAlpha = Math.min(1, a); x.drawImage(this.sprite(col), p[0] - r, p[1] - r, r * 2, r * 2); x.globalAlpha = 1 }
   overlay(dt) {
     const x = this.x, w = this.world; x.setTransform(this.op, 0, 0, this.op, 0, 0); x.clearRect(0, 0, this.W, this.H);
     const nb = this.sel ? this.neighbours(this.sel) : null, sc = Math.min(1.8, Math.max(.8, this.root.scale.x));
