@@ -1,0 +1,26 @@
+// Anfang des Gens für Beta-Globin (HBB), codierender Strang
+export const HBB = 'ATGGTGCATCTGACTCCTGAGGAGAAGTCT';
+export const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+export const BASES = { A: ['Adenin', '#7fe0d4'], T: ['Thymin', '#ff9f7a'], G: ['Guanin', '#b79bff'], C: ['Cytosin', '#ffd36b'] };
+const AA = { F: ['Phe', 'Phenylalanin'], L: ['Leu', 'Leucin'], I: ['Ile', 'Isoleucin'], M: ['Met', 'Methionin'], V: ['Val', 'Valin'], S: ['Ser', 'Serin'], P: ['Pro', 'Prolin'], T: ['Thr', 'Threonin'], A: ['Ala', 'Alanin'], Y: ['Tyr', 'Tyrosin'], H: ['His', 'Histidin'], Q: ['Gln', 'Glutamin'], N: ['Asn', 'Asparagin'], K: ['Lys', 'Lysin'], D: ['Asp', 'Asparaginsäure'], E: ['Glu', 'Glutaminsäure'], C: ['Cys', 'Cystein'], W: ['Trp', 'Tryptophan'], R: ['Arg', 'Arginin'], G: ['Gly', 'Glycin'], '*': ['Stopp', 'Stoppsignal'] };
+const TAB = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG', O = 'TCAG';
+export const codon = c => AA[TAB[O.indexOf(c[0]) * 16 + O.indexOf(c[1]) * 4 + O.indexOf(c[2])]];
+export function effect(seq) { const r = []; for (let i = 0; i < HBB.length; i += 3) { const a = codon(HBB.slice(i, i + 3)), b = codon(seq.slice(i, i + 3)); if (HBB.slice(i, i + 3) !== seq.slice(i, i + 3)) r.push({ i: i / 3, a, b, type: i === 0 && b[0] !== 'Met' ? 'start' : a[0] === b[0] ? 'still' : b[0] === 'Stopp' ? 'nonsense' : 'missense', sickle: i === 18 && b[0] === 'Val' }) } return r }
+export const TYPE = { still: ['Stille Mutation', 'Die Aminosäure bleibt gleich. Meist ohne Folgen.'], missense: ['Missense-Mutation', 'Eine andere Aminosäure wird eingebaut. Ob das schadet, hängt von der Stelle ab.'], nonsense: ['Nonsense-Mutation', 'Es entsteht ein Stoppsignal. Das Eiweiß bricht hier ab und funktioniert meist nicht. Beim Beta-Globin führt das zu Beta-Thalassämie.'], start: ['Startcodon verloren', 'Das Startsignal fehlt. Das Eiweiß wird nicht richtig hergestellt.'] };
+export const GROUPS = { base: ['Basen', '#7fe0d4'], struct: ['Aufbau', '#8fb8ff'], gene: ['Gen', '#ffb45e'] };
+export const D = {
+  backbone: ['Rückgrat', 'Zucker-Phosphat-Kette', 'struct', 'Zwei Ketten aus Zucker (Desoxyribose) und Phosphat tragen die Basen. Sie laufen in entgegengesetzte Richtungen.', 'Brechen beide Ketten, zum Beispiel durch Röntgenstrahlung, ist das der gefährlichste DNA-Schaden.'],
+  A: ['Adenin', 'Base A, ein Purin', 'base', 'Paart mit Thymin über zwei Wasserstoffbrücken.', 'Adenin steckt auch in ATP, dem Energieträger der Zelle.'],
+  T: ['Thymin', 'Base T, ein Pyrimidin', 'base', 'Paart mit Adenin. In der RNA steht dafür Uracil.', 'UV-Licht kann zwei benachbarte Thymine verkleben. Das erhöht das Hautkrebsrisiko.'],
+  G: ['Guanin', 'Base G, ein Purin', 'base', 'Paart mit Cytosin über drei Wasserstoffbrücken. Das hält stärker als A und T.', 'Guanin wird besonders leicht durch freie Radikale geschädigt.'],
+  C: ['Cytosin', 'Base C, ein Pyrimidin', 'base', 'Paart mit Guanin. Angehängte Methylgruppen können Gene stummschalten.', 'Aus Cytosin entsteht von selbst manchmal Uracil. Reparaturenzyme tauschen es wieder aus.'],
+  hbond: ['Wasserstoffbrücken', 'Bindung zwischen den Basen', 'struct', 'Einzeln schwach, zusammen stabil. Deshalb lässt sich der Strang wie ein Reißverschluss öffnen.', 'Der PCR-Test nutzt das: Bei rund 95 °C trennen sich die Stränge.'],
+  mrna: ['mRNA', 'Boten-RNA', 'gene', 'Arbeitskopie eines Gens. Sie trägt die Bauanleitung aus dem Zellkern zu den Ribosomen.', 'mRNA-Impfstoffe liefern nur diese Kopie. Sie wird nach kurzer Zeit abgebaut.'],
+  gene: ['Beta-Globin-Gen', 'HBB, Chromosom 11', 'gene', 'Bauplan für einen Teil des Hämoglobins, das Sauerstoff im Blut trägt. Du siehst die ersten zehn Codons.', 'Mutationen hier verursachen Sichelzellkrankheit oder Beta-Thalassämie.']
+};
+export const LINKS = [['A', 'T'], ['G', 'C'], ['A', 'hbond'], ['T', 'hbond'], ['G', 'hbond'], ['C', 'hbond'], ['backbone', 'A'], ['backbone', 'G'], ['backbone', 'T'], ['backbone', 'C'], ['gene', 'mrna'], ['mrna', 'A']];
+export const TOURS = [
+  { title: 'Aufbau', text: 'Die Doppelhelix in vier Schritten', open: [0, 0, 0, 0], steps: [['backbone', 'Zwei Ketten winden sich umeinander. Eine volle Windung hat etwa zehn Basenpaare.'], ['A', 'Innen liegen die Basen. A paart immer mit T.'], ['G', 'G paart immer mit C.'], ['hbond', 'Wasserstoffbrücken halten die Paare zusammen.']] },
+  { title: 'Ablesen eines Gens', text: 'Transkription und Translation', open: [0, .8, .8, .8], steps: [['gene', 'Ein Gen ist ein Abschnitt der DNA. Hier siehst du den Anfang des Beta-Globin-Gens.'], ['hbond', 'Enzyme öffnen den Doppelstrang.'], ['mrna', 'An einem Strang entsteht die mRNA. Statt T steht darin U.'], ['gene', 'Je drei Basen sind ein Codon und stehen für eine Aminosäure. ATG ist der Start.']] },
+  { title: 'Sichelzellkrankheit', text: 'Was ein einziger Buchstabe ändert', open: [0, 0, 0], sickle: 1, steps: [['gene', 'An Stelle 7 steht normalerweise GAG. Das bedeutet Glutaminsäure.'], ['gene', 'Aus GAG wird GTG. Jetzt wird Valin eingebaut. Schau auf die Codon-Leiste.'], ['gene', 'Das veränderte Hämoglobin verklumpt bei wenig Sauerstoff. Die roten Blutkörperchen werden sichelförmig. Wer nur eine Kopie hat, ist besser vor schwerer Malaria geschützt.']] }
+];

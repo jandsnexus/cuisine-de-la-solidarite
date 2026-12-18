@@ -1,0 +1,125 @@
+// id: [Name, Fachname/Lage, Gruppe, [Strukturen im Allen-Atlas], Funktion, Klinik]
+export const GROUPS = {
+  frontal: ['Stirnlappen', '#7fb4ff'], parietal: ['Scheitellappen', '#7fe0d4'], temporal: ['Schläfenlappen', '#c3a6ff'],
+  occipital: ['Hinterhauptslappen', '#ff9fb8'], limbic: ['Limbisches System', '#ffb45e'], basal: ['Basalganglien', '#ffd36b'],
+  thalamus: ['Zwischenhirn', '#ff8f6b'], brainstem: ['Hirnstamm', '#8fe08a'], cerebellum: ['Kleinhirn', '#66c7f2'], tracts: ['Bahnen und Hohlräume', '#c9d8ea']
+};
+export const REGIONS = {
+  precentral: ['Motorkortex', 'Gyrus praecentralis', 'frontal', ['precentral_gyrus'], 'Gibt die Befehle für willkürliche Bewegungen. Jede Körperregion hat hier ihr eigenes Feld, Hand und Gesicht sind besonders groß vertreten.', 'Ein Schlaganfall hier führt zu einer Lähmung der gegenüberliegenden Körperseite.'],
+  sfg: ['Obere Stirnwindung', 'Gyrus frontalis superior', 'frontal', ['superior_frontal_gyrus'], 'Enthält hinten das supplementär-motorische Areal, das Bewegungsabläufe vorbereitet. Weiter vorn geht es um Arbeitsgedächtnis und Selbstwahrnehmung.', 'Fällt das supplementär-motorische Areal aus, fehlt für einige Zeit der Antrieb zu sprechen oder sich zu bewegen.'],
+  mfg: ['Mittlere Stirnwindung', 'Gyrus frontalis medius', 'frontal', ['middle_frontal_gyrus'], 'Teil des dorsolateralen präfrontalen Kortex: Planen, Arbeitsgedächtnis, flexibles Umschalten. Enthält auch das frontale Augenfeld.', 'Schäden stören Planung und Konzentration. Bei Depression wird dieses Areal mit Magnetstimulation behandelt.'],
+  broca: ['Broca-Areal', 'Gyrus frontalis inferior', 'frontal', ['inferior_frontal_gyrus_triangular_part', 'inferior_frontal_gyrus_opercular_part', 'frontal_operculum'], 'Plant auf der sprachdominanten Seite (meist links) das Sprechen und den Satzbau.', 'Broca-Aphasie: Betroffene verstehen vieles, sprechen aber stockend und mit großer Anstrengung.'],
+  ofc: ['Orbitofrontaler Kortex', 'Gyri orbitales', 'frontal', ['medial_orbital_gyrus', 'anterior_intermediate_orbital_gyrus', 'posterior_intermediate_orbital_gyrus', 'lateral_orbital_gyrus'], 'Bewertet Belohnungen und Folgen und passt Entscheidungen daran an.', 'Schäden machen impulsiv und sozial unangepasst, oft bei normaler Intelligenz.'],
+  vmpfc: ['Ventromedialer präfrontaler Kortex', 'Gyrus rectus, Area subcallosa', 'frontal', ['gyrus_rectus_straight_gyrus', 'subcallosal_gyrus_parolfactory_gyrus', 'rostral_gyrus'], 'Verbindet Gefühle mit Entscheidungen und bremst Angstreaktionen.', 'Ist an Depression und an der gestörten Angstlöschung bei Traumafolgestörungen beteiligt.'],
+  fpole: ['Stirnpol', 'Polus frontalis', 'frontal', ['frontal_pole', 'frontomarginal_gyrus'], 'Hält übergeordnete Ziele im Blick, während man an einer Teilaufgabe arbeitet.', 'Wird bei Schädel-Hirn-Traumen häufig geprellt, weil er direkt hinter dem Stirnbein liegt.'],
+  paracentral: ['Beinareal', 'Lobulus paracentralis', 'frontal', ['paracentral_lobule_rostral_part', 'paracentral_lobule_caudal_part'], 'Steuert und spürt Bein und Fuß. Liegt innen, zwischen den beiden Hirnhälften.', 'Wird von der vorderen Hirnarterie versorgt. Deren Verschluss lähmt vor allem das Bein.'],
+  postcentral: ['Tastkortex', 'Gyrus postcentralis', 'parietal', ['postcentral_gyrus'], 'Primärer somatosensorischer Kortex: Berührung, Druck, Temperatur und Körperstellung kommen hier an.', 'Ausfälle führen zu Taubheit und gestörtem Lageempfinden auf der Gegenseite.'],
+  s2: ['Sekundärer Tastkortex', 'Operculum parietale', 'parietal', ['parietal_operculum'], 'Verarbeitet Berührung und Schmerz weiter und führt Informationen beider Körperseiten zusammen.', 'Schäden können das Erkennen von Gegenständen durch Tasten stören.'],
+  spl: ['Oberer Scheitellappen', 'Lobulus parietalis superior', 'parietal', ['supraparietal_lobule'], 'Verrechnet Sehen und Körpergefühl, damit man gezielt greifen kann.', 'Optische Ataxie: Man sieht den Gegenstand, greift aber daneben.'],
+  smg: ['Gyrus supramarginalis', 'Unterer Scheitellappen', 'parietal', ['supramarginal_gyrus'], 'Wichtig für Sprachlaute, Werkzeuggebrauch und räumliche Aufmerksamkeit.', 'Links: Apraxie, Handlungen gelingen nicht mehr. Rechts: Neglect, die linke Raumhälfte wird ignoriert.'],
+  angular: ['Gyrus angularis', 'Unterer Scheitellappen', 'parietal', ['angular_gyrus'], 'Verknüpft Sehen, Hören und Sprache. Wichtig für Lesen, Schreiben und Rechnen.', 'Gerstmann-Syndrom: Probleme mit Schreiben, Rechnen, Fingererkennen und der Unterscheidung von rechts und links.'],
+  precuneus: ['Precuneus', 'Scheitellappen, innen', 'parietal', ['precuneus'], 'Räumliche Vorstellung, Erinnern an Erlebtes und Selbstbezug. Knotenpunkt des Ruhenetzwerks.', 'Bei Alzheimer ist der Stoffwechsel hier oft früh vermindert.'],
+  wernicke: ['Obere Schläfenwindung', 'Gyrus temporalis superior', 'temporal', ['superior_temporal_gyrus', 'planum_temporale'], 'Verarbeitet Sprache und Klänge. Hinten links liegt das Wernicke-Areal für das Sprachverständnis.', 'Wernicke-Aphasie: flüssiges Sprechen ohne klaren Sinn, das Verstehen ist gestört.'],
+  heschl: ['Hörkortex', 'Heschl-Querwindungen', 'temporal', ['transverse_temporal_gyrus_Heschls_gyrus'], 'Erste Station für Töne in der Hirnrinde, geordnet nach Tonhöhe.', 'Erst der Ausfall beider Seiten führt zu schweren Hörstörungen, weil jedes Ohr beide Seiten erreicht.'],
+  mtg: ['Mittlere Schläfenwindung', 'Gyrus temporalis medius', 'temporal', ['middle_temporal_gyrus'], 'Wortbedeutung und Wissen. Im hinteren Grenzbereich wird Bewegung gesehen.', 'Schäden erschweren es, Wörter und ihre Bedeutung zu verbinden.'],
+  itg: ['Untere Schläfenwindung', 'Gyrus temporalis inferior', 'temporal', ['inferior_temporal_gyrus'], 'Erkennt Formen und Objekte, also das „Was“ beim Sehen.', 'Visuelle Agnosie: Dinge werden gesehen, aber nicht erkannt.'],
+  fusiform: ['Gyrus fusiformis', 'Unterseite von Schläfen- und Hinterhauptslappen', 'temporal', ['occipitotemporal_fusiform_gyrus_temporal_part', 'lateral_occipitotemporal_fusiform_gyrus_occipital_part'], 'Enthält das Gesichtsareal und links ein Areal für geschriebene Wörter.', 'Prosopagnosie: Betroffene erkennen vertraute Gesichter nicht mehr.'],
+  tpole: ['Schläfenpol', 'Polus temporalis', 'temporal', ['temporal_pole', 'planum_polare'], 'Verknüpft Personen und Begriffe mit Gefühl und Bedeutung.', 'Bei der semantischen Demenz schrumpft dieser Bereich besonders früh.'],
+  opole: ['Primärer Sehkortex', 'Polus occipitalis', 'occipital', ['occipital_pole'], 'Hier kommt das Zentrum des Gesichtsfelds an. Der Sehkortex setzt sich innen entlang der Calcarina-Furche fort.', 'Ausfall einer Seite: Gesichtsfeldausfall der Gegenseite, obwohl die Augen gesund sind.'],
+  cuneus: ['Cuneus', 'Hinterhauptslappen, innen oben', 'occipital', ['cuneus'], 'Verarbeitet das untere Gesichtsfeld.', 'Schäden führen zu einem Ausfall im unteren Viertel des Gesichtsfelds der Gegenseite.'],
+  lingual: ['Gyrus lingualis', 'Hinterhauptslappen, innen unten', 'occipital', ['lingual_gyrus_medial_occipitotemporal_gyrus'], 'Verarbeitet das obere Gesichtsfeld, dazu Farben und Buchstaben.', 'Schäden können Farben verschwinden lassen (zerebrale Achromatopsie).'],
+  latocc: ['Seitlicher Hinterhauptslappen', 'Gyri occipitales', 'occipital', ['inferior_occipital_gyrus', 'superior_occipital_gyrus'], 'Höhere Sehareale: Konturen, Formen und Objekte.', 'Schäden beeinträchtigen das Erkennen von Formen.'],
+  acc: ['Vorderer cingulärer Kortex', 'Gyrus cinguli, vorn', 'limbic', ['cingulate_gyrus_rostral_anterior_part', 'paracingulate_gyrus'], 'Bemerkt Fehler und Konflikte und bewertet, wie unangenehm ein Schmerz ist.', 'Ist bei Depression, Zwang und chronischem Schmerz verändert.'],
+  pcc: ['Hinterer cingulärer Kortex', 'Gyrus cinguli, hinten', 'limbic', ['cingulate_gyrus_caudal_posterior_part', 'ingulo_parahippocampal_isthmus'], 'Knotenpunkt des Ruhenetzwerks, aktiv beim Erinnern und Tagträumen.', 'Gehört zu den Regionen, die bei Alzheimer früh auffallen.'],
+  phg: ['Gyrus parahippocampalis', 'Schläfenlappen, innen', 'limbic', ['anterior_parahippocampal_gyrus', 'posterior_parahippocampal_gyrus', 'gyrus_ambiens', 'perirhinal_gyrus_rostral_part_of_FuGt'], 'Tor zum Hippocampus. Vorn liegt der entorhinale Kortex, hinten werden Orte und Szenen erkannt.', 'Im entorhinalen Kortex beginnen die Tau-Ablagerungen bei Alzheimer besonders früh.'],
+  hippocampus: ['Hippocampus', 'Schläfenlappen, innen', 'limbic', ['head_of_hippocampus', 'body_of_hippocampus', 'tail_of_hippocampus'], 'Überführt neue Erlebnisse ins Langzeitgedächtnis und hilft bei der räumlichen Orientierung.', 'Bei Alzheimer oft früh betroffen. Fällt er beidseitig aus, lassen sich kaum neue Erinnerungen bilden.'],
+  amygdala: ['Amygdala', 'Mandelkern', 'limbic', ['amygdaloid_complex', 'anterior_amygdaloid_area', 'central_nuclear_group', 'lateral_nucleus', 'basolateral_nucleus_basal_nucleus', 'basomedial_nucleus_accessory_basal_nucleus', 'anterior_cortical_nucleus', 'posterior_cortical_nucleus', 'medial_nucleus', 'amygdalohippocampal_area'], 'Erkennt Bedrohungen, löst Angstreaktionen aus und gibt Erinnerungen ihr Gefühl.', 'Überaktiv bei Angststörungen. Fehlt sie beidseitig, wird Angst kaum noch erkannt.'],
+  insula: ['Insula', 'Inselrinde', 'limbic', ['long_insular_gyri', 'short_insular_gyri', 'limen_insula', 'frontal_agranular_insular_cortex_area_Fl', 'temporal_agranular_insular_cortex_area_Tl'], 'Spürt das Körperinnere: Herzschlag, Hunger, Schmerz, Geschmack und Ekel.', 'Spielt bei Sucht und chronischem Schmerz eine Rolle.'],
+  olfactory: ['Riechhirn', 'Bulbus und Tractus olfactorius', 'limbic', ['olfactory_bulb', 'anterior_olfactory_nucleus', 'piriform_region', 'olfactory_tract', 'lateral_olfactory_gyrus'], 'Verarbeitet Gerüche. Als einziger Sinn erreicht das Riechen die Hirnrinde ohne Umweg über den Thalamus.', 'Riechverlust kann ein sehr frühes Zeichen von Parkinson sein.'],
+  septum: ['Basales Vorderhirn', 'Septumkerne, Nucleus basalis, BNST', 'limbic', ['septal_nuclei', 'basal_forebrain', 'bed_nucleus_of_stria_terminalis'], 'Versorgt Hirnrinde und Hippocampus mit Acetylcholin und fördert so Aufmerksamkeit und Lernen.', 'Bei Alzheimer gehen diese Zellen zugrunde. Antidementiva wie Donepezil erhöhen deshalb das Acetylcholin.'],
+  accumbens: ['Nucleus accumbens', 'Ventrales Striatum', 'basal', ['nucleus_accumbens'], 'Zentrum für Belohnung und Motivation, gesteuert durch Dopamin.', 'Suchtmittel erhöhen hier das Dopamin.'],
+  caudate: ['Nucleus caudatus', 'Schweifkern, Striatum', 'basal', ['head_of_caudate', 'body_of_caudate', 'tail_of_caudate'], 'Hilft, Handlungen auszuwählen und Regeln zu lernen.', 'Schrumpft bei Chorea Huntington.'],
+  putamen: ['Putamen', 'Striatum', 'basal', ['putamen', 'posteroventral_putamen'], 'Startet und automatisiert Bewegungen.', 'Bei Parkinson fehlt hier das Dopamin aus der Substantia nigra.'],
+  pallidum: ['Globus pallidus', 'Pallidum, äußerer und innerer Teil', 'basal', ['external_segment_of_globus_pallidus', 'internal_segment_of_globus_pallidus'], 'Ausgang der Basalganglien. Bremst den Thalamus, bis eine Bewegung freigegeben wird.', 'Ziel der tiefen Hirnstimulation bei Dystonie und Parkinson.'],
+  claustrum: ['Claustrum', 'Dünne Schicht zwischen Insula und Putamen', 'basal', ['claustrum'], 'Mit fast der gesamten Hirnrinde verbunden. Die genaue Aufgabe ist noch ungeklärt.', 'Wird im Zusammenhang mit Aufmerksamkeit und Bewusstsein erforscht.'],
+  thalant: ['Vorderer Thalamus', 'Nuclei anteriores thalami', 'thalamus', ['anterior_nuclear_complex_of_thalamus'], 'Station im Papez-Kreis, wichtig für Gedächtnis und Orientierung.', 'Schäden führen zu Gedächtnisstörungen.'],
+  thalmd: ['Mediodorsaler Thalamus', 'Nucleus mediodorsalis', 'thalamus', ['mediodorsal_nucleus_of_thalamus'], 'Partner des präfrontalen Kortex beim Denken und Entscheiden.', 'Ist beim Korsakow-Syndrom häufig geschädigt.'],
+  thalmot: ['Motorischer Thalamus', 'Nuclei ventralis anterior und lateralis', 'thalamus', ['ventral_anterior_nucleus_of_thalamus', 'ventral_lateral_nucleus_of_thalamus'], 'Leitet Signale aus Basalganglien und Kleinhirn an den Motorkortex.', 'Im angrenzenden Kerngebiet setzt die tiefe Hirnstimulation bei starkem Zittern an.'],
+  thalsen: ['Sensibler Thalamus', 'Nucleus ventralis posterior', 'thalamus', ['ventral_posterior_lateral_nucleus', 'ventral_posterior_medial_nucleus'], 'Umschaltstelle für Berührung, Schmerz und Temperatur auf dem Weg zum Tastkortex.', 'Nach einem Schlaganfall hier kann ein quälender Thalamusschmerz entstehen.'],
+  pulvinar: ['Pulvinar', 'Hinterer Thalamus', 'thalamus', ['pulvinar_of_thalamus'], 'Größter Thalamuskern. Lenkt die visuelle Aufmerksamkeit.', 'Schäden können zu Neglect-ähnlichen Ausfällen führen.'],
+  thalint: ['Übriger Thalamus', 'Intralaminäre und laterale Kerne', 'thalamus', ['thalamus', 'lateral_dorsal_nucleus_of_thalamus', 'lateral_posterior_nucleus_of_thalamus', 'reuniens_nucleus_medioventral_nucleus_of_thalamus', 'midline_nuclear_complex', 'centromedian_nucleus_of_thalamus', 'parafascicular_nucleus_of_thalamus'], 'Die intralaminären Kerne halten die Hirnrinde wach.', 'Beidseitige Schäden können Bewusstseinsstörungen verursachen.'],
+  lgn: ['Seitlicher Kniehöcker', 'Corpus geniculatum laterale', 'thalamus', ['dorsal_lateral_geniculate_nucleus'], 'Umschaltstelle der Sehbahn zwischen Sehnerv und Sehkortex.', 'Schäden löschen das Gesichtsfeld der Gegenseite.'],
+  mgn: ['Mittlerer Kniehöcker', 'Corpus geniculatum mediale', 'thalamus', ['medial_geniculate_nuclei'], 'Umschaltstelle der Hörbahn vor dem Hörkortex.', 'Einseitige Schäden fallen kaum auf, weil beide Ohren beide Seiten erreichen.'],
+  hypothalamus: ['Hypothalamus', 'Unter dem Thalamus', 'thalamus', ['hypothalamus', 'supraoptic_region_of_HTH', 'preoptic_region_of_HTH', 'tuberal_region_of_HTH'], 'Regelt Temperatur, Hunger, Durst, Schlaf und über die Hirnanhangsdrüse die Hormone.', 'Schäden können Diabetes insipidus, Schlafstörungen oder starke Gewichtszunahme auslösen.'],
+  mammillary: ['Corpus mamillare', 'Mamillarkörper mit Tractus mamillothalamicus', 'limbic', ['mammillary_region_of_HTH', 'mammillothalamic_tract'], 'Leitet Gedächtnissignale vom Fornix zum vorderen Thalamus.', 'Wird durch Vitamin-B1-Mangel bei Alkoholabhängigkeit geschädigt (Wernicke-Korsakow-Syndrom).'],
+  habenula: ['Habenula', 'Epithalamus', 'thalamus', ['habenular_nuclei'], 'Meldet Enttäuschung und bremst das Belohnungssystem.', 'Wird als Ansatzpunkt bei schwerer Depression erforscht.'],
+  pineal: ['Zirbeldrüse', 'Corpus pineale', 'thalamus', ['pineal_body'], 'Schüttet bei Dunkelheit Melatonin aus und gibt so den Tag-Nacht-Takt weiter.', 'Tumoren können auf den Aquädukt drücken und das Hirnwasser aufstauen.'],
+  stn: ['Nucleus subthalamicus', 'Subthalamus mit Zona incerta', 'basal', ['subthalamic_nucleus', 'zona_incerta'], 'Wirkt als Bremse in den Basalganglien.', 'Häufigstes Ziel der tiefen Hirnstimulation bei Parkinson. Einseitige Schäden verursachen Hemiballismus.'],
+  fornix: ['Fornix', 'Gewölbebahn', 'tracts', ['fornix'], 'Wichtigste Ausgangsbahn des Hippocampus, zieht im Bogen zu den Mamillarkörpern.', 'Eine Durchtrennung stört das Abspeichern neuer Erinnerungen.'],
+  callosum: ['Balken', 'Corpus callosum', 'tracts', ['corpus_callosum'], 'Verbindet die beiden Hirnhälften mit rund 200 Millionen Nervenfasern.', 'Nach einer Durchtrennung (Split-Brain) arbeiten beide Hälften teilweise unabhängig.'],
+  ac: ['Vordere Kommissur', 'Commissura anterior', 'tracts', ['anterior_commissure'], 'Verbindet Riechhirn und Schläfenlappen beider Seiten.', 'Dient in der Bildgebung als Orientierungspunkt.'],
+  optic: ['Sehbahn', 'Chiasma und Tractus opticus', 'tracts', ['optic_tract', 'optic_chiasm'], 'Im Chiasma kreuzen die Fasern der nasalen Netzhauthälften. Danach verarbeitet jede Hirnhälfte das gegenüberliegende Gesichtsfeld.', 'Hypophysentumoren drücken aufs Chiasma: Beide äußeren Gesichtsfelder fallen aus.'],
+  optrad: ['Sehstrahlung', 'Radiatio optica', 'tracts', ['optic_radiation'], 'Faserfächer vom seitlichen Kniehöcker zum Sehkortex.', 'Schäden im Schläfenlappen führen zum Ausfall im oberen Viertel des Gesichtsfelds.'],
+  ventricles: ['Hirnkammern', 'Ventrikelsystem', 'tracts', ['anterior_horn_of_lateral_ventricle', 'body_of_lateral_ventricle', 'posterior_horn_of_lateral_ventricle', 'inferior_horn_of_lateral_ventricle', 'atrium_of_lateral_ventricle', 'third_ventricle', 'fourth_ventricle', 'cerebral_aqueduct', 'central_canal_of_medulla_oblongata'], 'Enthalten Hirnwasser (Liquor), das polstert und Stoffe abtransportiert. Täglich entsteht rund ein halber Liter.', 'Staut sich der Liquor, entsteht ein Hydrozephalus.'],
+  whitematter: ['Weiße Substanz', 'Faserbahnen von Groß- und Kleinhirn', 'tracts', ['white_matter_of_forebrain', 'white_matter_of_hindbrain'], 'Myelinisierte Nervenfasern, die Hirnregionen schnell miteinander verbinden.', 'Bei Multipler Sklerose greift das Immunsystem das Myelin an.'],
+  midbrain: ['Mittelhirn', 'Tegmentum mesencephali', 'brainstem', ['midbrain_tegmentum', 'pretectal_region'], 'Enthält Augenmuskelkerne, das Wachheitssystem und dopaminerge Zellen für Motivation.', 'Schäden stören Augenbewegungen, Pupillenreflex und Wachheit.'],
+  nigra: ['Substantia nigra', 'Schwarze Substanz, Mittelhirn', 'brainstem', ['substantia_nigra'], 'Versorgt das Striatum mit Dopamin und ermöglicht flüssige Bewegungen.', 'Sterben diese Zellen ab, entsteht Morbus Parkinson.'],
+  red: ['Nucleus ruber', 'Roter Kern, Mittelhirn', 'brainstem', ['red_nucleus'], 'Schaltstelle zwischen Kleinhirn und Bewegungssteuerung.', 'Schäden führen zu grobem Zittern auf der Gegenseite.'],
+  supcol: ['Obere Hügel', 'Colliculi superiores', 'brainstem', ['superior_colliculus'], 'Richten Augen und Kopf reflexartig auf neue Reize.', 'Druck von oben lähmt den Blick nach oben (Parinaud-Syndrom).'],
+  infcol: ['Untere Hügel', 'Colliculi inferiores', 'brainstem', ['inferior_colliculus'], 'Wichtige Station der Hörbahn, hilft beim Orten von Geräuschen.', 'Schäden beeinträchtigen das Richtungshören.'],
+  peduncle: ['Hirnschenkel', 'Crus cerebri', 'brainstem', ['cerebral_peduncle_crus_cerebri'], 'Hier laufen die Bewegungsbahnen vom Großhirn nach unten.', 'Schäden lähmen die Gegenseite, oft zusammen mit einer Augenmuskellähmung (Weber-Syndrom).'],
+  pons: ['Brücke', 'Pons', 'brainstem', ['basilar_part_of_pons', 'pontine_tegmentum'], 'Verbindet Großhirn und Kleinhirn und enthält Kerne für Gesicht, Augen und Atmung.', 'Locked-in-Syndrom: Betroffene sind wach, können aber meist nur noch die Augen bewegen.'],
+  medulla: ['Verlängertes Mark', 'Medulla oblongata', 'brainstem', ['pyramidal_part_of_medulla_oblongata', 'tegmentum_of_medulla_oblongata'], 'Steuert Atmung, Herzschlag und Schlucken. Hier kreuzen die meisten Bewegungsbahnen die Seite.', 'Schäden sind lebensgefährlich, weil der Atemantrieb ausfallen kann.'],
+  olive: ['Untere Olive', 'Nucleus olivaris inferior', 'brainstem', ['inferior_olive'], 'Schickt dem Kleinhirn Fehlersignale, aus denen es Bewegungen lernt.', 'Schäden in diesem Bahnsystem können einen Gaumensegeltremor auslösen.'],
+  vermis: ['Kleinhirnwurm', 'Vermis cerebelli', 'cerebellum', ['cerebellar_vermis'], 'Hält Rumpf und Gang stabil und steuert Augenbewegungen mit.', 'Rumpfataxie: unsicheres Sitzen und breitbeiniger Gang, oft durch Alkohol.'],
+  cerebellum: ['Kleinhirnhemisphäre', 'Hemispherium cerebelli', 'cerebellum', ['paravermis_of_cerebellum', 'lateral_hemisphere_of_cerebellum'], 'Macht Bewegungen präzise und zeitlich passend. Enthält den größten Teil aller Nervenzellen des Gehirns.', 'Ataxie auf derselben Seite: Zielbewegungen verfehlen und zittern.'],
+  cbnuclei: ['Kleinhirnkerne', 'Nucleus dentatus und weitere', 'cerebellum', ['cerebellar_deep_nuclei'], 'Ausgang des Kleinhirns zu Thalamus und Hirnstamm.', 'Schäden verursachen starken Intentionstremor.'],
+  cbpeduncles: ['Kleinhirnstiele', 'Pedunculi cerebellares', 'cerebellum', ['superior_cerebellar_peduncle_brachium_conjunctivum', 'middle_cerebellar_peduncle', 'inferior_cerebellar_peduncle'], 'Drei Kabelstränge verbinden das Kleinhirn mit Mittelhirn, Brücke und verlängertem Mark.', 'Schäden führen zu Ataxie.']
+};
+// bekannte Verbindungen (Netz)
+export const LINKS = `hippocampus-fornix fornix-mammillary mammillary-thalant thalant-pcc thalant-acc pcc-phg phg-hippocampus hippocampus-amygdala amygdala-hypothalamus amygdala-vmpfc amygdala-insula amygdala-thalmd amygdala-septum septum-hippocampus septum-fornix olfactory-amygdala olfactory-phg olfactory-ofc
+precentral-sfg precentral-postcentral precentral-thalmot precentral-peduncle precentral-putamen precentral-paracentral peduncle-pons pons-medulla pons-cbpeduncles cbpeduncles-cerebellum cerebellum-cbnuclei cbnuclei-red cbnuclei-thalmot olive-cerebellum olive-medulla vermis-cbnuclei vermis-cerebellum red-olive
+putamen-pallidum caudate-pallidum pallidum-thalmot pallidum-stn stn-nigra nigra-putamen nigra-caudate caudate-mfg accumbens-vmpfc accumbens-midbrain accumbens-hippocampus accumbens-pallidum
+thalsen-postcentral thalsen-medulla postcentral-s2 postcentral-spl s2-insula paracentral-postcentral
+optic-lgn lgn-optrad optrad-opole optrad-cuneus optrad-lingual optic-supcol supcol-pulvinar pulvinar-latocc pulvinar-angular opole-cuneus opole-lingual opole-latocc latocc-fusiform latocc-spl latocc-itg lingual-fusiform cuneus-precuneus fusiform-itg itg-tpole
+infcol-mgn mgn-heschl heschl-wernicke pons-infcol wernicke-broca wernicke-angular wernicke-smg smg-broca wernicke-mtg angular-mtg mtg-tpole tpole-amygdala tpole-ofc broca-precentral
+mfg-spl mfg-sfg mfg-thalmd mfg-fpole mfg-broca fpole-ofc fpole-sfg ofc-vmpfc ofc-thalmd acc-vmpfc acc-insula acc-sfg acc-mfg pcc-precuneus pcc-angular pcc-vmpfc precuneus-spl spl-smg smg-angular insula-broca
+thalint-midbrain thalint-putamen hypothalamus-midbrain hypothalamus-pineal hypothalamus-septum habenula-septum habenula-midbrain habenula-pineal ac-olfactory ac-tpole callosum-sfg callosum-opole callosum-postcentral claustrum-insula claustrum-mfg midbrain-medulla ventricles-hypothalamus`.split(/\s+/).map(s => s.split('-'));
+export const TOURS = [
+  { title: 'Gedächtnis', text: 'Wie aus einem Erlebnis eine Erinnerung wird', steps: [
+    ['phg', 'Alles, was du siehst und hörst, läuft über den Gyrus parahippocampalis in Richtung Hippocampus.'],
+    ['hippocampus', 'Der Hippocampus verknüpft die Eindrücke zu einem Erlebnis.'],
+    ['fornix', 'Der Fornix trägt das Signal im Bogen nach vorn.'],
+    ['mammillary', 'Im Corpus mamillare wird es umgeschaltet.'],
+    ['thalant', 'Der vordere Thalamus gibt es an die Hirnrinde weiter.'],
+    ['pcc', 'Über den Gyrus cinguli läuft es zurück zum Hippocampus. Dieser Ring heißt Papez-Kreis.']] },
+  { title: 'Bewegung', text: 'Vom Wunsch zur Handlung', steps: [
+    ['sfg', 'Das supplementär-motorische Areal bereitet den Bewegungsablauf vor.'],
+    ['putamen', 'Das Putamen prüft zusammen mit den Basalganglien, welche Bewegung passt.'],
+    ['pallidum', 'Das Pallidum löst die Bremse für genau diese Bewegung.'],
+    ['thalmot', 'Der motorische Thalamus gibt grünes Licht.'],
+    ['precentral', 'Der Motorkortex schickt den Befehl los.'],
+    ['peduncle', 'Der Befehl läuft durch den Hirnschenkel nach unten.'],
+    ['medulla', 'Im verlängerten Mark kreuzen die meisten Fasern auf die andere Seite.'],
+    ['cerebellum', 'Das Kleinhirn vergleicht Plan und Ergebnis und korrigiert.']] },
+  { title: 'Sehen', text: 'Vom Auge zum erkannten Gesicht', steps: [
+    ['optic', 'Im Chiasma kreuzt die Hälfte der Fasern beider Augen.'],
+    ['lgn', 'Der seitliche Kniehöcker schaltet das Signal um.'],
+    ['optrad', 'Die Sehstrahlung bringt es nach hinten.'],
+    ['opole', 'Der primäre Sehkortex erkennt Kanten und Richtungen.'],
+    ['latocc', 'Höhere Sehareale setzen daraus Formen zusammen.'],
+    ['fusiform', 'Im Gyrus fusiformis wird aus der Form ein bekanntes Gesicht.']] },
+  { title: 'Sprache', text: 'Hören, verstehen, antworten', steps: [
+    ['infcol', 'Die unteren Hügel verarbeiten das Signal aus beiden Ohren.'],
+    ['mgn', 'Der mittlere Kniehöcker schaltet die Hörbahn um.'],
+    ['heschl', 'Der Hörkortex zerlegt den Klang nach Tonhöhe.'],
+    ['wernicke', 'Das Wernicke-Areal erkennt die Bedeutung.'],
+    ['broca', 'Das Broca-Areal plant die Antwort.'],
+    ['precentral', 'Der Motorkortex bewegt Lippen, Zunge und Kehlkopf.']] },
+  { title: 'Angst', text: 'Warum der Körper schneller ist als der Gedanke', steps: [
+    ['pulvinar', 'Ein bedrohlicher Reiz erreicht den Thalamus. Ein Teil nimmt vermutlich eine Abkürzung.'],
+    ['amygdala', 'Die Amygdala schlägt Alarm.'],
+    ['hypothalamus', 'Der Hypothalamus startet die Stressreaktion: Puls und Adrenalin steigen.'],
+    ['insula', 'Die Insula spürt das Herzklopfen.'],
+    ['vmpfc', 'Der präfrontale Kortex prüft die Lage und kann die Amygdala beruhigen.']] }
+];
