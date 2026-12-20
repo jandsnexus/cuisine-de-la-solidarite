@@ -2,7 +2,7 @@
 
 Website der Küche: eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung.
 
-Live: https://jandsnexus.github.io/cuisine-de-la-solidarite/
+Live: https://cuisine-de-la-solidarite.github.io/
 
 ## Was wo steht
 
