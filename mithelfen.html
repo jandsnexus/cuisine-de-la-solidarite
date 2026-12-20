@@ -6,25 +6,26 @@
 <title>Mithelfen | Cuisine de la Solidarité</title>
 <meta name="description" content="Am Wochenende ehrenamtlich in der Küche mithelfen, ab 16 Jahren.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#20242a">
+<meta name="theme-color" content="#f5c800">
 <meta property="og:title" content="Mithelfen | Cuisine de la Solidarité">
 <meta property="og:description" content="Am Wochenende ehrenamtlich in der Küche mithelfen, ab 16 Jahren.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="schrift.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf"><div class="innen">
 <a class="marke" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#20242a"/><path transform="translate(35.500 20) scale(.29)" d="M50 88C20 65 4 48 4 28C4 13 15 3 28.500 3C38 3 46 8 50 17C54 8 62 3 71.500 3C85 3 96 13 96 28C96 48 80 65 50 88Z" fill="#f5c800"/><path d="M23 54H77A27 27 0 0 1 23 54Z" fill="#fff"/></svg><span>Cuisine de<br>la Solidarité</span></a>
-<button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
 <nav class="nav" id="nav" aria-label="Hauptmenü"><a href="speisekarte.html">Speisekarte</a><a href="ueber-uns.html">Über uns</a><a href="mithelfen.html" aria-current=page>Mithelfen</a><a href="unterstuetzen.html">Unterstützen</a><a href="kontakt.html">Kontakt</a></nav>
+<a class="knopf klein" href="unterstuetzen.html#spenden">Spenden</a>
+<button class="menue" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><i></i></button>
 </div></header>
 <main id="inhalt">
-<div class="titel"><div class="innen"><h1>Hilf am Wochenende mit</h1><p class="lead">Samstag und Sonntag gehört die Küche den Ehrenamtlichen. Zum Beispiel dir, deiner Klasse oder deinen Großeltern.</p></div><svg class="kurve" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 261C0 178 60 150 250 132C640 96 1080 66 1400 0V261Z" fill="#fff"/></svg></div>
-<section class="block"><div class="innen zwei paar">
+<div class="titel"><div class="innen"><h1>Hilf am Wochenende mit</h1><p class="lead">Samstag und Sonntag gehört die Küche den Ehrenamtlichen. Zum Beispiel dir, deiner Klasse oder deinen Großeltern.</p></div><svg class="welle" style="background:transparent" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 261C0 178 60 150 250 132C640 96 1080 66 1400 0V261Z" fill="#fff"/></svg></div>
+<section class="block"><div class="innen zwei gleich paar">
 <div><h2>Das solltest du wissen</h2>
 <ul class="liste" style="margin-top:28px">
 <li><h3>Samstag und Sonntag, 8 bis 16 Uhr</h3><p>Du bist den ganzen Tag dabei, ohne Schichtwechsel.</p></li>
@@ -34,15 +35,16 @@
 </ul></div>
 <div><h2>Platz anfragen</h2>
 <form id="schicht" novalidate style="margin-top:28px">
-<fieldset><legend>Wann hast du Zeit?</legend><div class="wahl"><label><input type="radio" name="tag" value="Samstag" checked><span>Samstag</span></label><label><input type="radio" name="tag" value="Sonntag"><span>Sonntag</span></label></div></fieldset>
-<div><label for="name">Name</label><input id="name" name="name" autocomplete="name" aria-describedby="f-name"><p class="fehler" id="f-name"></p></div>
-<div><label for="alter">Alter</label><input id="alter" name="alter" type="number" inputmode="numeric" min="16" aria-describedby="f-alter"><p class="fehler" id="f-alter"></p></div>
-<div><label for="text">Nachricht <span class="optional">(freiwillig)</span></label><textarea id="text" name="text"></textarea></div>
+<fieldset><legend>Wann hast du Zeit?</legend><div class="schalter" style="--n:2"><label><input type="radio" name="tag" value="Samstag" checked><span>Samstag</span></label><label><input type="radio" name="tag" value="Sonntag"><span>Sonntag</span></label></div></fieldset>
+<div><label for="name">Name</label><input class="feld" id="name" name="name" autocomplete="name" aria-describedby="f-name"><p class="fehler" id="f-name"></p></div>
+<div><label for="alter">Alter</label><input class="feld" id="alter" name="alter" type="number" inputmode="numeric" min="16" aria-describedby="f-alter"><p class="fehler" id="f-alter"></p></div>
+<div><label for="text">Nachricht <span class="optional">(freiwillig)</span></label><textarea class="feld" id="text" name="text"></textarea></div>
 <div><button class="knopf" type="submit">Platz anfragen</button></div>
 <p class="antwort" id="antwort" role="status"></p>
 </form></div>
 </div></section>
 </main>
+<svg class="welle" style="background:#fff" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 261C0 178 60 150 250 132C640 96 1080 66 1400 0V261Z" fill="#20242a"/></svg>
 <footer class="fuss"><div class="innen">
 <div class="oben">
 <p class="spruch" lang="fr">avec un cœur pour tous</p>
@@ -51,6 +53,6 @@
 </div>
 <p class="unten">Cuisine de la Solidarité, Schlierseestraße 47, 81539 München</p>
 </div></footer>
-<script src="seite.js"></script>
+<script src="seite.js?v=5"></script>
 </body>
 </html>

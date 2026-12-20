@@ -12,16 +12,17 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="schrift.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<div class="hinweis"><div class="innen"><p>Die Küche braucht dringend Spenden. <a href="unterstuetzen.html">So kannst du helfen</a></p></div></div>
+<div class="hinweis"><div class="innen"><p>Wir brauchen dringend Spenden. <a href="unterstuetzen.html#spenden">Jetzt helfen</a></p></div></div>
 <header class="kopf"><div class="innen">
 <a class="marke" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#20242a"/><path transform="translate(35.500 20) scale(.29)" d="M50 88C20 65 4 48 4 28C4 13 15 3 28.500 3C38 3 46 8 50 17C54 8 62 3 71.500 3C85 3 96 13 96 28C96 48 80 65 50 88Z" fill="#f5c800"/><path d="M23 54H77A27 27 0 0 1 23 54Z" fill="#fff"/></svg><span>Cuisine de<br>la Solidarité</span></a>
-<button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
 <nav class="nav" id="nav" aria-label="Hauptmenü"><a href="speisekarte.html">Speisekarte</a><a href="ueber-uns.html">Über uns</a><a href="mithelfen.html">Mithelfen</a><a href="unterstuetzen.html">Unterstützen</a><a href="kontakt.html">Kontakt</a></nav>
+<a class="knopf klein" href="unterstuetzen.html#spenden">Spenden</a>
+<button class="menue" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><i></i></button>
 </div></header>
 <main id="inhalt">
 <section class="start"><div class="innen">
@@ -32,29 +33,38 @@
 </div>
 <div class="schale">
 <svg class="herz" viewBox="0 0 100 91" aria-hidden="true"><path d="M50 88C20 65 4 48 4 28C4 13 15 3 28.500 3C38 3 46 8 50 17C54 8 62 3 71.500 3C85 3 96 13 96 28C96 48 80 65 50 88Z" fill="#20242a"/></svg>
-<div class="rund" aria-live="polite"><p class="tag" id="tag">Auf dem Tisch</p><p class="gericht" id="gericht">12 Gerichte im Wechsel</p><p class="info" id="info"></p></div>
+<div class="rund" aria-live="polite"><p class="wort tag" id="tag">Auf dem Tisch</p><p class="wort gericht" id="gericht">12 Gerichte im Wechsel</p><p class="wort info" id="info"></p></div>
 </div>
 </div></section>
 <section class="block" id="besuch" style="padding-top:clamp(20px,3vw,40px)"><div class="innen">
 <h2 class="vh">Dein Besuch</h2>
-<div class="tage" role="group" aria-label="Gericht für einen Tag zeigen"></div>
+<div class="schalter tage" style="--n:7" role="group" aria-label="Gericht für einen Tag zeigen"></div>
 <dl class="fakten" style="margin-top:clamp(32px,5vw,64px)">
 <div><dt data-v="Geöffnet">Geplante Öffnungszeiten</dt><dd>Täglich 11 bis 14 Uhr <span class="klein"><span data-v="">Noch nicht geöffnet.</span> <a href="kontakt.html#hilfe">Hilfe in München finden</a></span></dd></div>
 <div><dt>Adresse</dt><dd>Schlierseestraße 47<br>81539 München <span class="klein">In Giesing, Ausgabe am Fenster zur Straße</span></dd></div>
 <div><dt>Mithelfen</dt><dd>Samstag und Sonntag <span class="klein">8 bis 16 Uhr, ab 16 Jahren</span></dd></div>
 </dl>
 </div></section>
-<section class="dunkel block"><div class="innen zwei">
+<section class="block"><div class="innen zwei">
 <h2>Arbeit, die richtig bezahlt wird</h2>
 <div class="gross"><p>Bei uns kochen und verkaufen vor allem Menschen mit geistiger oder körperlicher Behinderung. Sie bekommen einen Arbeitsvertrag und den Mindestlohn.</p>
 <p>So hilft eine Küche zweimal: den Gästen mit einem warmen Essen und dem Team mit fairer Arbeit.</p>
-<div class="knoepfe"><a class="knopf" href="ueber-uns.html">Wie wir arbeiten</a></div></div>
+<div class="knoepfe"><a class="knopf leer" href="ueber-uns.html">Wie wir arbeiten</a></div></div>
 </div></section>
-<section class="block"><div class="innen zwei paar">
-<div><h2>Am Wochenende mithelfen</h2><p class="gross" style="margin-top:20px">Samstag und Sonntag kochen Ehrenamtliche, von 8 bis 16 Uhr. Du kannst ab 16 Jahren dabei sein.</p><div class="knoepfe"><a class="knopf" href="mithelfen.html">Platz anfragen</a></div></div>
-<div><h2>Die Küche unterstützen</h2><p class="gross" style="margin-top:20px">Die Küche braucht dringend Geld für Löhne und Einkauf. Auch Lebensmittel helfen.</p><div class="knoepfe"><a class="knopf leer" href="unterstuetzen.html">So kannst du helfen</a></div></div>
+<section class="block"><div class="innen zwei">
+<h2>Am Wochenende mithelfen</h2>
+<div class="gross"><p>Samstag und Sonntag kochen Ehrenamtliche, von 8 bis 16 Uhr. Du kannst ab 16 Jahren dabei sein.</p>
+<div class="knoepfe"><a class="knopf leer" href="mithelfen.html">Platz anfragen</a></div></div>
+</div></section>
+<svg class="welle" style="background:#fff" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 261C0 178 60 150 250 132C640 96 1080 66 1400 0V261Z" fill="#f5c800"/></svg>
+<section class="gelb block"><div class="innen zwei">
+<h2>Wir brauchen dringend Spenden</h2>
+<div class="gross"><p>Löhne und Lebensmittel kosten jeden Tag Geld. Such dir einen Betrag aus:</p>
+<div class="schnell" style="margin-top:24px"><a href="unterstuetzen.html?betrag=10#spenden">10 €</a><a href="unterstuetzen.html?betrag=25#spenden">25 €</a><a href="unterstuetzen.html?betrag=50#spenden">50 €</a><a href="unterstuetzen.html?betrag=100#spenden">100 €</a></div>
+<p style="margin-top:20px"><a href="unterstuetzen.html#spenden">Anderen Betrag wählen</a></p></div>
 </div></section>
 </main>
+<svg class="welle" style="background:#f5c800" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 261C0 178 60 150 250 132C640 96 1080 66 1400 0V261Z" fill="#20242a"/></svg>
 <footer class="fuss"><div class="innen">
 <div class="oben">
 <p class="spruch" lang="fr">avec un cœur pour tous</p>
@@ -63,7 +73,7 @@
 </div>
 <p class="unten">Cuisine de la Solidarité, Schlierseestraße 47, 81539 München</p>
 </div></footer>
-<script src="karte.js"></script>
-<script src="seite.js"></script>
+<script src="karte.js?v=5"></script>
+<script src="seite.js?v=5"></script>
 </body>
 </html>
