@@ -1,13 +1,18 @@
-# Neuroverse
+# Cuisine de la Solidarité
 
-Anatomie in 3D mit Handsteuerung: Gehirn, Herz-Kreislauf, Nervensystem, Skelett, Zelle, DNA.
-Läuft auf Handy, iPad und Laptop.
+Website zum Schulprojekt: eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung.
 
 Live: https://jandsnexus.github.io/neuroverse/
 
-- `index.html`, `app.js`, `app.css`, `sw.js`: fertige Seite (nicht von Hand ändern)
-- `modelle/`: 3D-Modelle
-- `hand/`: Handerkennung, läuft komplett im Browser
-- `quelle/src/`: Quellcode. Die Lerntexte stehen in `quelle/src/data/`.
-- `quelle/build.sh`: so wurde die Seite gebaut (Pfade anpassen)
-- `LIZENZEN.txt`: Quellen und Lizenzen
+## Was wo steht
+
+- `karte.js`: Gerichte und Preise. Preise bei `preis: ""` eintragen.
+- `index.html`, `speisekarte.html`, `ueber-uns.html`, `mithelfen.html`, `unterstuetzen.html`, `kontakt.html`, `einfach.html`: die Seiten
+- `stil.css`: Farben, Schrift, Aufbau
+- `seite.js`: Tagesgericht, Menü und Vorführ-Formulare
+- `sw.js`: räumt den alten Offline-Speicher von Neuroverse auf, bitte liegen lassen
+
+## Noch offen
+
+- Preise, Allergene und das 12. Gericht
+- E-Mail und verantwortliche Person in `kontakt.html`

@@ -1,49 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Neuroverse</title>
-<meta name="description" content="Anatomie zum Anfassen: Gehirn, Herz, Nerven, Skelett, Zelle und DNA in 3D mit Handsteuerung.">
-<meta name="theme-color" content="#05080d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuisine de la Solidarité: Suppenküche in München-Giesing</title>
+<meta name="description" content="Eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung. Ein Schulprojekt aus München.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#20242a">
+<meta property="og:title" content="Cuisine de la Solidarité: Suppenküche in München-Giesing">
+<meta property="og:description" content="Eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung. Ein Schulprojekt aus München.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Neuroverse">
 <link rel="preload" href="schrift.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=9da00f94">
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div id="stage" role="img" aria-label="3D-Modell. Alle Bereiche sind auch über die Liste im Info-Panel erreichbar."></div>
-<canvas id="overlay" aria-hidden="true"></canvas>
-<header><h1>Neuroverse</h1></header>
-<nav id="rail" class="glass" aria-label="Welten"></nav>
-<aside id="panel" class="glass" aria-live="polite"></aside>
-<section id="note" class="glass" role="status" hidden></section>
-<section id="controls" class="glass" aria-label="Steuerung"></section>
-<section id="cam" class="glass" aria-label="Handsteuerung">
-  <video id="video" playsinline muted></video><canvas id="camc" width="436" height="300"></canvas>
-  <div id="campill"><span id="camst">Handsteuerung aus</span><button id="cambtn" type="button">Kamera einschalten</button></div>
-</section>
-<footer><button type="button" id="bgest">Gesten</button><button type="button" id="breset">Zentrieren</button><button type="button" id="bsrc">Quellen</button></footer>
-<div id="load" role="status"><span></span></div>
-<canvas id="hand" aria-hidden="true"></canvas>
-<dialog id="dgest" class="glass"><h2>Gesten</h2><p>Halte die Hand etwa eine Armlänge vor die Kamera. Das Bild wird nur auf deinem Gerät verarbeitet und nicht gespeichert.</p><ul id="glist"></ul><p>Ohne Kamera: ziehen zum Drehen, scrollen oder mit zwei Fingern zoomen. Verschieben geht mit zwei Fingern oder der rechten Maustaste.</p><form method="dialog"><button>Schließen</button></form></dialog>
-<dialog id="dsrc" class="glass"><h2>Quellen</h2>
-<p>Neuroverse ist zum Lernen gedacht und ersetzt keinen ärztlichen Rat. Im Notfall: 112.</p>
-<ul>
-<li><b>Gehirn:</b> Human Reference Atlas (HuBMAP), „Brain, Male“, auf Basis des Allen Human Reference Atlas 3D 2020 (Ding et al. 2016). <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener" target="_blank">CC BY 4.0</a></li>
-<li><b>Herz:</b> Human Reference Atlas (HuBMAP), „Heart, Male“, Visible Human Project. CC BY 4.0</li>
-<li><b>Skelett, Kreislauf, Gehirn im Nervensystem:</b> BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Web-Fassung nach <a href="https://github.com/ashemag/human-atlas" rel="noopener" target="_blank">human-atlas</a>.</li>
-<li><b>Nervenbahnen, Zelle, DNA:</b> eigene, vereinfachte Modelle. Nicht maßstabsgetreu.</li>
-<li><b>Gen:</b> Beta-Globin (HBB), Referenz NM_000518</li>
-<li><b>Technik:</b> three.js, three-mesh-bvh (MIT), MediaPipe (Apache 2.0), Instrument Sans (OFL)</li>
-</ul><p>Alle Modelle wurden vereinfacht, zusammengefasst und neu eingefärbt.</p><form method="dialog"><button>Schließen</button></form></dialog>
-<noscript>Neuroverse braucht JavaScript.</noscript>
-<script type="module" src="app.js?v=9da00f94"></script>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="hinweis"><div class="innen"><p>Schulprojekt: Diese Küche gibt es nicht wirklich, hier wird kein Essen ausgegeben. <a href="kontakt.html#hilfe">Echte Hilfe in München</a></p></div></div>
+<header class="kopf"><div class="innen">
+<a class="marke" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#20242a"/><path transform="translate(35.500 20) scale(.29)" d="M50 88C20 65 4 48 4 28C4 13 15 3 28.500 3C38 3 46 8 50 17C54 8 62 3 71.500 3C85 3 96 13 96 28C96 48 80 65 50 88Z" fill="#f5c800"/><path d="M23 54H77A27 27 0 0 1 23 54Z" fill="#fff"/></svg><span>Cuisine de<br>la Solidarité</span></a>
+<button class="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+<nav class="nav" id="nav" aria-label="Hauptmenü"><a href="speisekarte.html">Speisekarte</a><a href="ueber-uns.html">Über uns</a><a href="mithelfen.html">Mithelfen</a><a href="unterstuetzen.html">Unterstützen</a><a href="kontakt.html">Kontakt</a></nav>
+</div></header>
+<main id="inhalt">
+<section class="start"><div class="innen">
+<div class="text">
+<h1>Cuisine de la Solidarité</h1>
+<p class="lead">Eine Suppenküche für obdachlose Menschen. Getragen von Menschen mit Behinderung.</p>
+<div class="knoepfe"><a class="knopf" href="#besuch">Essen kommen</a><a class="knopf leer" href="mithelfen.html">Mithelfen</a></div>
+</div>
+<div class="schale">
+<svg class="herz" viewBox="0 0 100 91" aria-hidden="true"><path d="M50 88C20 65 4 48 4 28C4 13 15 3 28.500 3C38 3 46 8 50 17C54 8 62 3 71.500 3C85 3 96 13 96 28C96 48 80 65 50 88Z" fill="#20242a"/></svg>
+<div class="rund" aria-live="polite"><p class="tag" id="tag">Auf dem Tisch</p><p class="gericht" id="gericht">12 Gerichte im Wechsel</p><p class="info" id="info"></p></div>
+</div>
+</div></section>
+<section class="block" id="besuch" style="padding-top:clamp(20px,3vw,40px)"><div class="innen">
+<h2 class="vh">Dein Besuch</h2>
+<div class="tage" role="group" aria-label="Gericht für einen Tag zeigen"></div>
+<dl class="fakten" style="margin-top:clamp(32px,5vw,64px)">
+<div><dt>Geöffnet</dt><dd>Täglich 11 bis 14 Uhr <a class="klein" href="speisekarte.html">Ganze Speisekarte</a></dd></div>
+<div><dt>Adresse</dt><dd>Schlierseestraße 47<br>81539 München <span class="klein">In Giesing, Ausgabe am Fenster zur Straße</span></dd></div>
+<div><dt>Preise</dt><dd><span class="luecke"></span> € <span class="klein">Stehen noch nicht fest</span></dd></div>
+</dl>
+</div></section>
+<section class="dunkel block"><div class="innen zwei">
+<h2>Arbeit, die richtig bezahlt wird</h2>
+<div class="gross"><p>Bei uns kochen und verkaufen vor allem Menschen mit geistiger oder körperlicher Behinderung. Sie bekommen einen Arbeitsvertrag und den Mindestlohn.</p>
+<p>So hilft eine Küche zweimal: den Gästen mit einem warmen Essen und dem Team mit fairer Arbeit.</p>
+<div class="knoepfe"><a class="knopf" href="ueber-uns.html">Wie wir arbeiten</a></div></div>
+</div></section>
+<section class="block"><div class="innen zwei paar">
+<div><h2>Am Wochenende mithelfen</h2><p class="gross" style="margin-top:20px">Samstag und Sonntag kochen Ehrenamtliche, von 8 bis 16 Uhr. Du kannst ab 16 Jahren dabei sein.</p><div class="knoepfe"><a class="knopf" href="mithelfen.html">Platz anfragen</a></div></div>
+<div><h2>Die Küche unterstützen</h2><p class="gross" style="margin-top:20px">Mit einer Spende, mit Lebensmitteln oder als Sponsor mit deinem Logo auf unseren Schürzen.</p><div class="knoepfe"><a class="knopf leer" href="unterstuetzen.html">So kannst du helfen</a></div></div>
+</div></section>
+</main>
+<footer class="fuss"><div class="innen">
+<div class="oben">
+<p class="spruch" lang="fr">avec un cœur pour tous</p>
+<ul><li><a href="speisekarte.html">Speisekarte</a></li><li><a href="ueber-uns.html">Über uns</a></li><li><a href="mithelfen.html">Mithelfen</a></li><li><a href="unterstuetzen.html">Unterstützen</a></li></ul>
+<ul><li><a href="einfach.html">Einfache Sprache</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="kontakt.html#impressum">Impressum</a></li><li><a href="kontakt.html#datenschutz">Datenschutz</a></li></ul>
+</div>
+<p class="unten">Ein Schulprojekt von Emil, Norah und Mare an der Rainer-Werner-Fassbinder-Fachoberschule in München.</p>
+</div></footer>
+<script src="karte.js"></script>
+<script src="seite.js"></script>
 </body>
 </html>
