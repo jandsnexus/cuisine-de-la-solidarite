@@ -43,8 +43,8 @@
     pruef(f.alter, !f.alter.value ? 'Trag dein Alter ein.' : alter < 16 ? 'Mithelfen geht ab 16 Jahren.' : alter > 120 ? 'Prüf dein Alter noch einmal.' : '');
     const aus = $('#antwort'); aus.textContent = '';
     if (erst) return erst.focus();
-    aus.textContent = `Danke, ${n}. So würde deine Anfrage für ${f.tag.value} ankommen. Das hier ist ein Schulprojekt, deshalb wurde nichts verschickt oder gespeichert.`;
+    aus.textContent = `Danke, ${n}. Anfragen sind noch nicht freigeschaltet, deshalb wurde für ${f.tag.value} nichts verschickt oder gespeichert.`;
   });
   const spende = $('#spende');
-  if (spende) spende.addEventListener('submit', e => { e.preventDefault(); $('#antwort').textContent = `Hier würdest du ${spende.elements.betrag.value} Euro spenden. Das ist nur eine Vorführung: Es wird kein Geld abgebucht.`; });
+  if (spende) spende.addEventListener('submit', e => { e.preventDefault(); $('#antwort').textContent = `Spenden sind noch nicht freigeschaltet. Deine ${spende.elements.betrag.value} Euro wurden nicht abgebucht.`; });
 })();

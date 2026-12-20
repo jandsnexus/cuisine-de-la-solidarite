@@ -1,8 +1,8 @@
 # Cuisine de la Solidarité
 
-Website zum Schulprojekt: eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung.
+Website der Küche: eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung.
 
-Live: https://jandsnexus.github.io/neuroverse/
+Live: https://jandsnexus.github.io/cuisine-de-la-solidarite/
 
 ## Was wo steht
 
@@ -15,4 +15,4 @@ Live: https://jandsnexus.github.io/neuroverse/
 ## Noch offen
 
 - Preise, Allergene und das 12. Gericht
-- E-Mail und verantwortliche Person in `kontakt.html`
+- E-Mail in `kontakt.html`

@@ -66,6 +66,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.22em}
 .dunkel{background:var(--tafel);color:#fff}
 .zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,104px);align-items:start}
 .zwei>*>p+p,.fluss>*+*{margin-top:1.1em}
+.fluss h3+p{margin-top:.3em}.fluss>p+h3{margin-top:1.6em}
 .gross{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.55}
 .gelb{background:var(--gelb)}
 
