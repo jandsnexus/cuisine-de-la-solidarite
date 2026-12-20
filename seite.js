@@ -88,4 +88,7 @@
     $('#zurueck').addEventListener('click', () => { $('#danke').hidden = true; spende.hidden = false; knopf.focus(); });
     neuZeichnen();
   }
+
+  // Bewegung erst, wenn alles an seinem Platz steht
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('bereit')));
 })();

@@ -62,6 +62,9 @@ button,input,textarea{font:inherit;color:inherit}
 .schalter [aria-pressed=true],.schalter [aria-pressed=true]:hover,.schalter label input:checked+span{color:#fff}
 .schalter .heute::after{content:"";position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--gelb)}
 
+html:not(.bereit) :is(.schalter *,.wahl *){transition:none}
+html:not(.bereit) .schalter::before{transition:none}
+
 .block{padding-block:clamp(52px,7vw,96px)}
 .block+.block>.innen::before{content:"";display:block;height:1px;background:var(--linie);margin-bottom:clamp(52px,7vw,96px)}
 .block+.block{padding-top:0}
