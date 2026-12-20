@@ -15,4 +15,3 @@ Live: https://jandsnexus.github.io/cuisine-de-la-solidarite/
 ## Noch offen
 
 - Allergene und das 12. Gericht
-- E-Mail in `kontakt.html`
