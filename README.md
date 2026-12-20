@@ -1,17 +1,5 @@
-# Cuisine de la Solidarité
+# Umgezogen
 
-Website der Küche: eine Suppenküche für obdachlose Menschen, getragen von Menschen mit Behinderung.
+Die Website liegt jetzt hier: https://cuisine-de-la-solidarite.github.io/
 
-Live: https://cuisine-de-la-solidarite.github.io/
-
-## Was wo steht
-
-- `karte.js`: die Gerichte
-- `index.html`, `speisekarte.html`, `ueber-uns.html`, `mithelfen.html`, `unterstuetzen.html`, `kontakt.html`, `einfach.html`: die Seiten
-- `stil.css`: Farben, Schrift, Aufbau
-- `seite.js`: Tagesgericht, Menü und Vorführ-Formulare
-- `sw.js`: räumt den alten Offline-Speicher von Neuroverse auf, bitte liegen lassen
-
-## Noch offen
-
-- Allergene und das 12. Gericht
+Dieses Repo leitet nur noch den alten Link weiter.
