@@ -1,6 +1,13 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), neu = (t, k, x) => { const e = document.createElement(t); if (k) e.className = k; if (x) e.textContent = x; return e; };
 
+  // Vortragsansicht: Adresse mit ?vortrag öffnen. Zeigt die Küche so, als wäre sie schon in Betrieb.
+  if (/[?&]vortrag\b/.test(location.search)) {
+    document.querySelectorAll('[data-v]').forEach(e => e.dataset.v ? e.textContent = e.dataset.v : e.remove());
+    document.querySelectorAll('a[href*=".html"]').forEach(a => { const h = a.getAttribute('href'); if (!/^https?:/.test(h)) a.setAttribute('href', h.replace('.html', '.html?vortrag')); });
+    document.body.append(neu('p', 'ansicht', 'Vortragsansicht'));
+  }
+
   const menue = $('.menue'), nav = $('.nav');
   if (menue) menue.addEventListener('click', () => { const auf = nav.classList.toggle('auf'); menue.setAttribute('aria-expanded', auf); menue.textContent = auf ? 'Schließen' : 'Menü'; });
 
@@ -29,8 +36,7 @@
     const w = +ul.dataset.woche;
     KARTE.wochen[w].forEach((g, i) => {
       const li = neu('li', [!g.name && 'offen', w === woche && i === heute && 'heute'].filter(Boolean).join(' '));
-      const p = neu('span', 'p'); if (g.preis) p.textContent = g.preis; else { p.append(neu('span', 'luecke'), neu('span', 'vh', 'Preis offen')); }
-      li.append(neu('span', 't', g.tag), neu('span', 'n', g.name || 'Noch offen'), p); if (g.info) li.append(neu('span', 'i', g.info)); ul.append(li);
+      li.append(neu('span', 't', g.tag), neu('span', 'n', g.name || 'Noch offen')); if (g.info) li.append(neu('span', 'i', g.info)); ul.append(li);
     });
     if (w === woche) ul.previousElementSibling.append(neu('span', '', 'Diese Woche'));
   });
