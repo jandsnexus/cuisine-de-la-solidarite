@@ -181,7 +181,6 @@ textarea.feld{min-height:112px;resize:vertical}
 .fuss a{display:inline-block;padding:6px 0;text-decoration-color:transparent}
 .fuss a:hover{text-decoration-color:var(--gelb)}
 .fuss .unten{margin-top:40px;padding-top:18px;border-top:1px solid #434951;color:#c3c7cd;font-size:.9375rem}
-.ansicht{position:fixed;left:12px;bottom:12px;z-index:25;background:#fff;border:1px solid var(--tafel);border-radius:8px;padding:3px 10px;font-size:.8125rem;font-weight:600}
 
 @media(max-width:960px){
  .menue{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;margin-right:-8px}

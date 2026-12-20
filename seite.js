@@ -1,13 +1,6 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), neu = (t, k, x) => { const e = document.createElement(t); if (k) e.className = k; if (x) e.textContent = x; return e; };
 
-  // Vortragsansicht: Adresse mit ?vortrag öffnen. Zeigt die Küche so, als wäre sie schon in Betrieb.
-  if (/[?&]vortrag\b/.test(location.search)) {
-    document.querySelectorAll('[data-v]').forEach(e => e.dataset.v ? e.textContent = e.dataset.v : e.remove());
-    document.querySelectorAll('a[href*=".html"]').forEach(a => { const h = a.getAttribute('href'); if (!/^https?:/.test(h)) a.setAttribute('href', h.replace(/\.html(\?)?/, (m, f) => '.html?vortrag' + (f ? '&' : ''))); });
-    document.body.append(neu('p', 'ansicht', 'Vortragsansicht'));
-  }
-
   const menue = $('.menue'), nav = $('.nav');
   const klappe = auf => { nav.classList.toggle('auf', auf); document.documentElement.classList.toggle('fest', auf); menue.setAttribute('aria-expanded', auf); menue.setAttribute('aria-label', auf ? 'Menü schließen' : 'Menü'); if (auf) $('.kopf').scrollIntoView({ block: 'start' }); };
   menue.addEventListener('click', () => klappe(!nav.classList.contains('auf')));

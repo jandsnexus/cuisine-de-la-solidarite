@@ -8,7 +8,6 @@ Live: https://jandsnexus.github.io/cuisine-de-la-solidarite/
 
 - `karte.js`: die Gerichte
 - `index.html`, `speisekarte.html`, `ueber-uns.html`, `mithelfen.html`, `unterstuetzen.html`, `kontakt.html`, `einfach.html`: die Seiten
-- Vortragsansicht: `?vortrag` an die Adresse hängen. Dann fehlen die Hinweise „noch nicht geöffnet“.
 - `stil.css`: Farben, Schrift, Aufbau
 - `seite.js`: Tagesgericht, Menü und Vorführ-Formulare
 - `sw.js`: räumt den alten Offline-Speicher von Neuroverse auf, bitte liegen lassen
